@@ -1,0 +1,13 @@
+{
+  "id": "api-health",
+  "title": "Application health endpoint unavailable",
+  "service": "web",
+  "tags": ["api", "uptime", "http"],
+  "symptoms": ["The documented health endpoint times out or returns an error"],
+  "prerequisites": ["Use an owned lab service and confirm the expected URL"],
+  "steps": [
+    {"action": "Request the documented health endpoint from the authorised monitoring host", "expect": "Record response status and latency without sending application data"},
+    {"action": "Compare application logs with the start of the alert", "expect": "Separate a service health failure from a connection failure"}
+  ],
+  "escalate_when": "A dependency is failing or the alert persists after read-only checks"
+}

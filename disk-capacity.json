@@ -1,0 +1,13 @@
+{
+  "id": "disk-capacity",
+  "title": "Disk nearing capacity",
+  "service": "storage",
+  "tags": ["capacity", "disk", "filesystem"],
+  "symptoms": ["Filesystem free space falls below the team's threshold"],
+  "prerequisites": ["Confirm the host, filesystem, and read-only inspection access"],
+  "steps": [
+    {"action": "Inspect mounted filesystem usage and identify the affected mount", "expect": "One mount accounts for the alert"},
+    {"action": "Review the largest directories and compare their growth with recent deployments", "expect": "A likely owner or source is identified"}
+  ],
+  "escalate_when": "The cause is unknown, the mount is full, or freeing space needs authorization"
+}
